@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Love Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-light: #c9f7d5;
+      --green-main: #4caf50;
+      --green-dark: #2e7d32;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #c9f7d5, #e8fff0);
+      overflow-x: hidden;
+    }
+
+    /* Floating Hearts Background */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hearts span {
+      position: absolute;
+      display: block;
+      width: 20px;
+      height: 20px;
+      background: rgba(76,175,80,0.6);
+      transform: rotate(45deg);
+      animation: floatUp 10s linear infinite;
+      border-radius: 4px;
+    }
+
+    .hearts span::before,
+    .hearts span::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(76,175,80,0.6);
+      border-radius: 50%;
+    }
+
+    .hearts span::before { top: -10px; left: 0; }
+    .hearts span::after { left: -10px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* Header with Gradient Animation */
+    header {
+      background: linear-gradient(135deg, #4caf50, #66bb6a, #2e7d32);
+      background-size: 200% 200%;
+      animation: headerGradient 8s ease infinite;
+      padding: 100px 20px;
+      text-align: center;
+      color: white;
+      font-family: 'Playfair Display', serif;
+    }
+
+    @keyframes headerGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+    header p { font-size: 1.3rem; opacity: 0.9; }
+
+    /* Parallax Section */
+    .parallax {
+      background-image: url('https://via.placeholder.com/1500x800');
+      min-height: 400px;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      border-radius: 0 0 20px 20px;
+    }
+
+    /* Section Styling */
+    section {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 40px;
+      background: linear-gradient(145deg, #ffffff, #f3fff7);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: var(--green-dark);
+      font-size: 2rem;
+      margin-bottom: 15px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    p { line-height: 1.7; font-size: 1.1rem; }
+
+    /* Glowing Button */
+    .glow-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: var(--green-main);
+      color: white;
+      border-radius: 30px;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 10px #4caf50;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 20px #4caf50;
+      transform: scale(1.05);
+    }
+
+    /* Timeline */
+    .timeline { border-left: 4px solid var(--green-main); padding-left: 25px; margin-top: 25px; }
+    .timeline-item { margin-bottom: 25px; }
+    .timeline-item h3 { margin: 0; color: var(--green-main); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+    .gallery img {
+      width: 100%; height: 260px; object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    /* Quote */
+    .quote {
+      background: linear-gradient(90deg, rgba(76,175,80,0.1), rgba(46,125,50,0));
+      padding: 20px 25px;
+      border-radius: 10px;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--green-dark);
+      margin: 30px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(90deg, #c8f5d0, #eaffea);
+      border-top: 3px solid #4caf50;
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.5rem; }
+      .gallery { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      .gallery img { height: 200px; }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 70px 15px; }
+      header h1 { font-size: 2rem; }
+      .gallery { grid-template-columns: 1fr; }
+      .gallery img { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts">
+    <!-- 20 floating hearts -->
+    <script>
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('span');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 6 + Math.random() * 5 + 's';
+        heart.style.opacity = Math.random();
+        document.write(heart.outerHTML);
+      }
+    </script>
+  </div>
+
+  <header>
+    <h1>To My Beautiful Girlfriend</h1>
+    <p>Happy Anniversary — Every day with you is a gift 💚</p>
+  </header>
+
+  <div class="parallax"></div>
+
+  <section>
+    <h2 class="glow-btn">Hey Baby!</h2>
+    <p>It's hard to believe that its been three years already, but I always knew that we'd still be going strong together no matter how much time passed. I've been getting you cards over the years to put my love for you into words, and even though I've found some good ones, none have been able to truly capture the feelings I have for you. So in an attempt to do just that, I made this site for you. Anytime you may wonder how I feel about you, how you've changed me, my intentions with you, or anything in between, you can always come back here to these words as the clearest expression of my love that I could possibly give to you</p>
+  </section>
+
+  <section>
+    <h2 class="glow-btn">The Love We Built</h2>
+    <div class="timeline">
+      <div class="timeline-item"><p>I find myself thinking of our AWC days all the time. I still laugh about how I just knew you wanted me because of how often you teased me, but that's literally just how you are. Between the wishful thinking of you liking me and the playful, fleeting moments we had week-to-week, you always had my attention and I knew if I could grab yours then we'd have a connection. When you jokingly suggested we get drinks, I was chill on the outside but on the inside I lit up like a fucking christmas tree. Whether it was just a throwaway joke or not didn't matter to me, I knew it was my shot to get you and I couldn't pass it up. I was trying to make it as obvious as possible about how interested in you I was, and looking back on it I find that hilarious because I'm usually keeping it chill and not showing my cards. But with you it was easy from the start, and that was a clear sign we were about to get into something special</p></div>
+      <div class="timeline-item"><p>From there, everything was so easy. Our personalities mesh so well that it's always felt like I had a sexy ass best friend right from the start. I could tell you literally anything and knew you had my back. We could joke all day and keep the energy up. Whenever i felt down I could confide in you without judgement. Even in areas where we were vastly different you're mature and emotionally intelligent enough to communicate healthily. I wanted to, and still do, want to rip your clothes wherever we are everytime I see you. I didn't even have a list of things I was looking for in a partner, but once I really gave it some thought, you checked off every box I could've imagined. At that point all I needed from you was time and consistency, and once I had that, I knew I was in love with you</p></div>
+      <div class="timeline-item"><p>Since we've been together, I've grown so much and you've been the most consistent light in my life since that time. You've given me so many experiences and memories to remember from wineries and sporting events to even conquering some fears. Even when things aren't going well, you aren't afraid to challenge me to change or to be better. Though I may come across frustrated at first sometimes, I know that you're heart is in the right place and I've ultimately become a better person and partner because of it. Your impact on me has been profound and you make me the happiest that I've been in my life, and I can't wait to give you everything you want and make you as happy as you've made me. </p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="glow-btn">Photo Memories</h2>
+    <div class="gallery">
+      <img src="assets/IMG_1717.jpeg" />
+      <img src="assets/IMG_1810.jpeg" />
+      <img src="assets/IMG_1905.jpeg" />
+      <img src="assets/IMG_1974.jpeg" />
+      <img src="assets/IMG_2671.jpeg" />
+      <img src="assets/IMG_2621.jpeg" />
+    </div>
+  </section>
+
+  <section>
+    <h2 class="glow-btn">You're Everything To Me</h2>
+    <p>
+         I know that many times in your life, you've felt like others haven't been considerate of you or have treated you as an afterthought. But I hope this gives you an understanding of how important, special, and loved you are. You will alway be seen. You will always be thought of. You will always be cared for. And you will always be loved. To the most beautiful, smart, creative, sexiest woman in the world, 
+    </p>
+    <p>Happy Anniversary!</p>
+  </section>
+
+  <footer>I'll love you forever, Mon Cour 💚</footer>
+
+</body>
+</html>
